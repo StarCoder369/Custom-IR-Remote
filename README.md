@@ -467,7 +467,7 @@ You can find the firmware in the _Firmware_ folder.
 The firmware contains the base code.
 
 ### PCB
-You can find all the PCB files in the _PCB_ folder. This includes the source files along with the gerbers.
+You can find all the PCB files in the _PCB_ folder. This includes the source files, along with a *Gerbers* folder containing the Gerber files.
 
 </details>
 
