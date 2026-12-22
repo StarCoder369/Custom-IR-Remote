@@ -460,6 +460,8 @@ The single-file version has all the parts in one .step file, including the PCB a
 
 The multiple-file version has the parts in different .step files. The composite parts, like the PCB and the Battery Holder component are in a separate folder. They are not necessary for 3d printing. 
 
+If you want the caps for the buttons and switches, then also download the 'SwitchAndButtonCaps.step'.
+
 ### Firmware
 
 You can find the firmware in the _Firmware_ folder.
@@ -478,6 +480,8 @@ You can find all the PCB files in the _PCB_ folder. This includes the source fil
 
 The only 2 parts that need supports are the two parts of the lid of the battery case.
 You can still enable supports for other parts if you wish, but they should not be required since most modern printers can handle bridging of those distances.
+
+**(KEYCAPS ARE TEMPORARY MODELS. THEY ARE QUITE WEAK.)**
 
 Parts can be printed in PLA.
 
