@@ -449,7 +449,7 @@ How the buttons connect to the microcontroller
 ---
 
 <details open>
-<summary><h2 id="-instructions">ing Instructions</h2></summary>
+<summary><h2 id="downloading-instructions">Downloading Instructions</h2></summary>
 
 You can either use the quick links or navigate to the file in the repository.
 
