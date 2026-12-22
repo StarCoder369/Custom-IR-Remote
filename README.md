@@ -605,6 +605,143 @@ This is the microcontroller used in the IR Remote.
 
 ---
 
+---
+
+<details open>
+<summary><h2 id="assembly">Assembly</h2></summary>
+
+Once all the components have arrived and the 3D-printed parts are ready, you can start to assemble the remote. Make sure you have all the necessary components ready before starting.
+
+### 1. Prepare the PCB
+
+1. Make sure you have all the components listed in the [BOM](#bom).
+2. Solder all the components onto the PCB, following the schematic and PCB screenshots.
+3. Pay attention to the orientation of polarized components, especially the capacitors, IR LED, and transistor.
+4. Solder all seven tactile buttons onto their designated footprints.
+5. Solder the UPDI programming header onto the PCB.
+6. Connect the battery holder, IR LED, and power switch to their respective connectors using wires.
+7. Double-check all solder joints and make sure there are no accidental solder bridges.
+
+**Important:** Do not install the batteries yet. The firmware should be uploaded and tested before closing the case.
+
+### 2. Install the PCB
+
+1. Take the PCB holder and place the assembled PCB into it.
+2. Make sure the PCB snaps securely into the holder.
+3. Bend the IR LED carefully so that it lines up with the opening in the case.
+4. Snap the PCB holder into the bottom portion of the main case.
+5. Make sure the buttons line up with their corresponding openings.
+
+### 3. Install the Battery Compartment
+
+1. Place the two AAA batteries into the battery holder, observing the correct polarity.
+2. Place the battery holder into the 3D-printed battery case.
+3. Snap the battery case into the bottom portion of the main case.
+4. Snap the two battery-case lid pieces together.
+5. Attach the completed lid to the battery case.
+
+### 4. Install the Heat-Set Inserts
+
+1. Align the top and bottom portions of the main case.
+2. Check that the alignment slots fit together correctly.
+3. Use a soldering iron with the correct insert-installation tip to install the four M3 heat-set inserts into their designated locations.
+4. Allow the inserts to cool before installing the screws.
+
+Be careful not to overheat or deform the plastic.
+
+### 5. Close the Case
+
+1. Place the top portion of the case onto the bottom portion.
+2. Make sure everything fits correctly and no wires are being pinched.
+3. Use the M3 screws to secure the case.
+4. Check that all seven buttons and the power switch move freely.
+
+Once everything is assembled, you can install the batteries and test the remote!
+
+</details>
+
+---
+
+<details open>
+<summary><h2 id="flashing-the-firmware">Flashing the Firmware</h2></summary>
+
+The remote uses an ATtiny1616 microcontroller, which is programmed using UPDI.
+
+### Required Tools
+
+- Adafruit UPDI Friend (Product 5879)
+- USB-C data cable
+- Computer
+- Arduino IDE
+- Firmware from the `Firmware` folder
+
+### 1. Install the Arduino IDE
+
+1. Download the [Arduino IDE](https://www.arduino.cc/en/software).
+2. Open the Arduino IDE.
+3. Navigate to **File → Preferences**.
+4. Find the **Additional Boards Manager URLs** field.
+5. Add the following URL:
+
+`http://drazzy.com/package_drazzy.com_index.json`
+
+6. Click OK.
+
+### 2. Install megaTinyCore
+
+1. Navigate to **Tools → Board → Boards Manager**.
+2. Search for `megaTinyCore`.
+3. Find the megaTinyCore package by Spence Konde.
+4. Click Install.
+5. Wait for it to install, since it might take some time.
+
+### 3. Connect the UPDI Programmer
+
+1. Make sure the remote is switched off and the batteries are removed.
+2. Find the three-pin UPDI programming header on the PCB.
+3. Connect the Adafruit UPDI Friend to the programming header.
+4. Make sure the connections match:
+
+| UPDI Friend | PCB |
+|---|---|
+| UPDI | UPDI |
+| GND | GND |
+| PWR | VCC |
+
+5. Connect the UPDI Friend to your computer using a USB-C cable.
+
+### 4. Configure the Arduino IDE
+
+1. Open the firmware from the `Firmware` folder.
+2. Navigate to **Tools → Board**.
+3. Select the megaTinyCore ATtiny1616-compatible board.
+4. Select **ATtiny1616** as the chip.
+5. Under **Tools → Programmer**, select **Serial UPDI**.
+6. Select the COM port corresponding to your UPDI Friend under **Tools → Port**.
+
+For the remaining board settings, use the settings expected by the firmware. Do not change clock, pin configuration, or other fuse settings without checking the firmware requirements.
+
+### 5. Upload the Firmware
+
+1. Make sure the UPDI Friend is connected properly.
+2. Click the **Verify** button (checkmark) to compile the firmware.
+3. If compilation succeeds, click **Upload**.
+4. Wait for the upload process to finish.
+5. The Arduino IDE should report that the upload completed successfully.
+
+### 6. Test the Remote
+
+1. Disconnect the UPDI Friend from the PCB.
+2. Install the two AAA batteries
+3. Turn on the remote using its power switch.
+4. Test each of the seven buttons.
+
+If everything works correctly, then that's great!
+
+</details>
+
+---
+
 <details open>
 <summary><h2 id="credits">Credits</h2></summary>
 The case was modeled completely in Onshape. 
